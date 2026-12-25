@@ -7,7 +7,7 @@ from polyglyph.index import DenseIndex
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--index", default="data/index_w150_balanced")
+    parser.add_argument("--index", default="data/index_full")
     parser.add_argument("--queries", default="eval/probe_queries.txt")
     parser.add_argument("--out", default="docs/probe_results.md")
     parser.add_argument("-k", type=int, default=5)

@@ -10,7 +10,7 @@ MIN_WORDS = 100
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--chunks", default="data/processed_w150/chunks.jsonl")
+    parser.add_argument("--chunks", default="data/corpus/chunks.jsonl")
     parser.add_argument("--per-language", type=int, default=30)
     parser.add_argument("--out", default="eval/annotation_sheet.md")
     parser.add_argument("--seed", type=int, default=7)

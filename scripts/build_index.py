@@ -28,8 +28,8 @@ def main() -> None:
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--limit", type=int, default=None, help="random sample of N chunks")
     parser.add_argument("--per-language", type=int, default=None, help="N chunks per language")
-    parser.add_argument("--chunks", default="data/processed/chunks.jsonl")
-    parser.add_argument("--out", default="data/index")
+    parser.add_argument("--chunks", default="data/corpus/chunks.jsonl")
+    parser.add_argument("--out", default="data/index_full")
     args = parser.parse_args()
 
     chunks = sample_chunks(load_chunks(args.chunks), args.limit, args.per_language)

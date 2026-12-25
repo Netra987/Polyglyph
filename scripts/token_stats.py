@@ -7,7 +7,7 @@ from transformers import AutoTokenizer
 from polyglyph.index import load_chunks
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--chunks", default="data/processed/chunks.jsonl")
+parser.add_argument("--chunks", default="data/corpus/chunks.jsonl")
 parser.add_argument("--model", default="intfloat/multilingual-e5-base")
 parser.add_argument("--n", type=int, default=3000)
 args = parser.parse_args()

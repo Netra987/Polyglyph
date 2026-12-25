@@ -21,8 +21,19 @@ def main() -> None:
 
     index, model_name = DenseIndex.load(args.index)
     indexed = {c["chunk_id"] for c in index.chunks}
-    usable = [q for q in questions if any(c in indexed for c in q["relevant_chunk_ids"])]
+    usable = []
+    skipped = []
+    for q in questions:
+        if any(c in indexed for c in q["relevant_chunk_ids"]):
+            usable.append(q)
+        else:
+            skipped.append(q["qid"])
     print(f"{len(usable)} of {len(questions)} questions have their answer chunk in the index")
+    if skipped:
+        print(
+            f"WARNING: {len(skipped)} questions skipped, answer chunk not in this index: "
+            + ", ".join(skipped)
+        )
 
     embedder = Embedder(model_name)
     vectors = embedder.encode_queries([q["question"] for q in usable])

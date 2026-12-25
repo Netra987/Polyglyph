@@ -1,6 +1,8 @@
 import argparse
 import json
+import os
 import pathlib
+import sys
 
 from datasets import load_dataset
 
@@ -13,10 +15,10 @@ MIN_CHARS = 1500
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--size", type=int, default=200, help="words per chunk")
-    parser.add_argument("--overlap", type=int, default=40, help="overlapping words")
+    parser.add_argument("--size", type=int, default=150, help="words per chunk")
+    parser.add_argument("--overlap", type=int, default=30, help="overlapping words")
     parser.add_argument("--max-docs", type=int, default=600, help="articles per language")
-    parser.add_argument("--out-dir", default="data/processed")
+    parser.add_argument("--out-dir", default="data/corpus")
     parser.add_argument("--min-mentions", type=int, default=1, help="min keyword occurrences")
     args = parser.parse_args()
 
@@ -48,6 +50,9 @@ def main() -> None:
                     break
             stats[lang] = {"docs": docs, "chunks": chunks}
     print(stats)
+    # Streaming HF datasets can leave a socket open and hang at interpreter shutdown.
+    sys.stdout.flush()
+    os._exit(0)
 
 
 if __name__ == "__main__":
