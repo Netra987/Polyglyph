@@ -1,15 +1,3 @@
-from dataclasses import dataclass
-
-
-@dataclass
-class Chunk:
-    chunk_id: str
-    doc_id: str
-    title: str
-    language: str
-    text: str
-
-
 def chunk_text(text: str, size: int = 200, overlap: int = 40) -> list[str]:
     """Split text into word-based chunks of `size` words, overlapping by `overlap` words."""
     if size <= overlap:
